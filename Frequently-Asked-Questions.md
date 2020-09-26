@@ -4,7 +4,7 @@
 
     Complete engineering documentation, including schematic, bill-of-materials, PCB files, assembly drawing, functional test procedure, demonstration code, and videos, is available from [jtagulator.com](http://www.jtagulator.com).
 
-    For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the *JTAGulator: Assisted Discovery of On-Chip Debug Interfaces* [slide presentation](www.grandideastudio.com/wp-content/uploads/jtagulator_slides.pdf).
+    For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the *JTAGulator: Assisted Discovery of On-Chip Debug Interfaces* [slide presentation](http://www.grandideastudio.com/wp-content/uploads/jtagulator_slides.pdf).
 
     To obtain the latest official version of firmware, please visit the [github repository](https://github.com/grandideastudio/jtagulator). Here's [a video](https://youtube.com/watch?v=xlXwy-weG1M) demonstrating the firmware update process.
 

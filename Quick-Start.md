@@ -10,7 +10,7 @@ When the JTAGulator is ready to receive commands, it will send a `>` to the host
 
 Set the target I/O voltage (VADJ) using the `V` command. This will ensure that the target receives signals within its acceptable logic levels. The voltage can be determined by locating and measuring VCC on the target board or by checking the data sheet of the specific component to which you will be connecting (if known).
 
-Attach the target’s points to the JTAGulator using the screw-in terminal blocks or via the 2x5 male headers, starting at `CH0` and incrementing sequentially as needed. Ensure there is a shared GND connection between the JTAGulator and target board. VADJ should *not* be connected to the target board (it is made available on the headers for testing and future use). The 2x5 headers are compatible with [Bus Pirate probes](https://www.seeedstudio.com/Bus-Pirate-v3-probe-Kit-p-526.html).
+Attach the target’s points to the JTAGulator using the screw-in terminal blocks or via the 2x5 male headers, starting at `CH0` and incrementing sequentially as needed. Ensure there is a shared GND connection between the JTAGulator and target board. VADJ should *not* be connected to the target board (it is made available on the headers for testing and future use). The 2x5 headers are compatible with [Bus Pirate probes](https://www.seeedstudio.com/Bus-Pirate-v3-probe-Kit-p-526.html) and [0.1" jumper wires](https://www.adafruit.com/product/266).
 
 The JTAGulator's input protection circuitry allows a maximum input voltage of VADJ +/- 12.5V for each channel pin. Exceeding this value may cause damage to on-board components.
 

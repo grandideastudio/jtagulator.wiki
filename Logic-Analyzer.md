@@ -21,9 +21,9 @@ To exit logic analyzer mode and return to normal JTAGulator functionality, open 
 
 Replace `<xx>` with your JTAGulator's serial port. See sigrok-cli's [man page](https://sigrok.org/wiki/Sigrok-cli#Manpage) for additional command-line arguments and usage examples.
 
-* Windows: `sigrok-cli.exe --driver=ols:conn=COM<xx>:serialcomm=115200/8n1/dtr=0`
 * Linux: `./sigrok-cli-NIGHTLY-x86_64.AppImage --driver=ols:conn=/dev/tty<xx>`
 * macOS: `./sigrok-cli --driver=ols:conn=/dev/tty<xx>`
+* Windows: `sigrok-cli.exe --driver=ols:conn=COM<xx>:serialcomm=115200/8n1/dtr=0`
 
 **Screenshots**
 
@@ -33,13 +33,18 @@ Select Device | Capture and Decode | Command Line
 
 **Known Issues**
 
-JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (September 29, 2020) on Windows 10, macOS Catalina 10.15, and Ubuntu 18.04 LTS. 
+JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (as of September 29, 2020) on Ubuntu 18.04 LTS, macOS Catalina 10.15, and Windows 10. Due to variations in behavior based on operating system, we strongly recommend using Linux. Issues related to macOS or Windows will not be supported.
 
 OS        | Tool          | Issue                                                                                                           | Solution   
 ---       | ---           | ---                                                                                                             | ---
-All       | PulseView     | Upon launching, PulseView will automatically scan for any supported devices. Occasionally, this can cause PulseView to incorrectly choose the generic FTDI FT232R USB UART driver. | Disconnect and reconnect the JTAGulator, then `Connect to Device` as normal. Or, if your OS supports command-line arguments, launch PulseView with the `-D` option to disable automatic scanning.
+All       | PulseView     | Upon launching, PulseView will automatically scan for any supported devices. Occasionally, this can cause PulseView to incorrectly choose the generic FTDI FT232R USB UART driver. | Disconnect and reconnect the JTAGulator, then "Connect to Device" as normal. Or, if your OS supports command-line arguments, launch PulseView with the `-D` option to disable automatic scanning.
 All       | PulseView     | If a channel group is re-enabled after being disabled, PulseView will not update the re-enabled channels in subsequent captures ([Bug 1614](https://sigrok.org/bugzilla/show_bug.cgi?id=1614)). | Restart PulseView.
 All       | sigrok-cli    | The OLS driver does not have support for aborting an acquisition while waiting for a trigger event. If sigrok-cli is stopped, the JTAGulator will remain in its acquisition state. | The next time sigrok-cli is run, the JTAGulator will automatically enter the correct state.
+macOS     | PulseView     | When selecting the JTAGulator within the "Connect to Device" window, the OLS driver will reset the JTAGulator.  | Before starting an acquisition, wait for the JTAGulator's LED to turn RED. 
+macOS     | sigrok-cli    | When trying to run an acquisition, the OLS driver will reset the JTAGulator. This causes the JTAGulator to miss the commands to start an acquisition and sigrok-cli will wait indefinitely. | Not available.
+Windows   | PulseView     | JTAGulator is not properly detected. | Run sigrok-cli with `--driver=ols:conn=COM<xx>:serialcomm=115200/8n1/dtr=0 --scan` before launching PulseView.
+Windows   | PulseView     | Acquisition is inconsistent. Sometimes successful, sometimes unsuccessful (possibly related to [Bug 638](https://sigrok.org/bugzilla/show_bug.cgi?id=638) and/or [Bug 1597](https://sigrok.org/bugzilla/show_bug.cgi?id=1597)). | Not available.
+Windows   | sigrok-cli    | Only certain sample rate and time combinations return reliable acquisition results. Otherwise, incomplete or no results. | Not available.
 
 JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the front end circuitry (input protection, level translators) affecting the target's signals and preventing them from being properly acquired. See related discussion in [Issue #3](https://github.com/grandideastudio/jtagulator/issues/3) and [Pull Request #30](https://github.com/grandideastudio/jtagulator/pull/30).
 

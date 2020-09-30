@@ -2,15 +2,15 @@ The JTAGulator can now become a logic analyzer for use with [sigrok](https://sig
 
 **Usage**
 
-The feature is accessible within the GPIO menu using the `L` command. The JTAGulator will emulate an OLS (Open Logic Sniffer) [SUMP-compatible](http://dangerousprototypes.com/docs/The_Logic_Sniffer%27s_extended_SUMP_protocol) device @ 115.2kbps. It provides a 1024 x 24-channel sample buffer, 1.2MHz maximum sampling rate, and low- and high-level triggers. The JTAGulator's LED will turn RED when it is in the logic analyzer mode and ready to accept OLS/SUMP commands.
+The feature is accessible within the GPIO menu using the `L` command. The JTAGulator will emulate an OLS (Open Logic Sniffer) [SUMP-compatible](http://dangerousprototypes.com/docs/The_Logic_Sniffer%27s_extended_SUMP_protocol) device @ 115.2kbps. It provides a 1024 x 24-channel sample buffer, 1.2MHz maximum sampling rate, and logic level triggering. The JTAGulator's LED will turn RED when it is in the logic analyzer mode and ready to accept OLS/SUMP commands.
 
-Once the logic analyzer mode has been entered, you can close the terminal program and open your preferred sigrok client. The logic analyzer mode will persist across power cycles/disconnection of the JTAGulator and will remember your target voltage setting (VADJ). If you are using the logic analyzer with different targets, be aware that you may need to exit logic analyzer mode and adjust VADJ to allow for proper detection of the logic levels and to prevent damage to your target device. During an acquisition/capture, the JTAGulator's LED will turn YELLOW. 
+Once the logic analyzer mode has been entered, you can close the terminal program and open your preferred sigrok client. The logic analyzer mode will persist across power cycles/disconnection of the JTAGulator and will remember your target voltage setting (VADJ). If you are using the logic analyzer with different targets, be aware that you may need to exit logic analyzer mode and adjust VADJ to allow for proper detection of the logic levels and to prevent damage to your target device. When a trigger is armed and during an acquisition/capture, the JTAGulator's LED will turn YELLOW. 
 
 To exit logic analyzer mode and return to normal JTAGulator functionality, open your terminal program and press `Ctrl-X`. You will be presented with the command prompt (`>`) and the JTAGulator's LED will turn GREEN.
 
 **PulseView**
 
-* Choose `Connect to Device...`
+* Choose `Connect to Device`
 * Select the `Openbench Logic Sniffer & SUMP compatible (ols)` driver
 * Select JTAGulator's `Serial Port` and `115200` baud
 * Click on `Scan for devices using the driver above`
@@ -22,8 +22,8 @@ To exit logic analyzer mode and return to normal JTAGulator functionality, open 
 Replace `<xx>` with your JTAGulator's serial port. See sigrok-cli's [man page](https://sigrok.org/wiki/Sigrok-cli#Manpage) for additional command-line arguments and usage examples.
 
 * Windows: `sigrok-cli.exe --driver=ols:conn=COM<xx>:serialcomm=115200/8n1/dtr=0`
-* Linux: `./sigrok-cli-NIGHTLY-x86_64.AppImage --driver=ols:conn=/dev/tty<xx>:serialcomm=115200/8n1/dtr=1`
-* macOS: `./sigrok-cli --driver=ols:conn=/dev/tty<xx>:serialcomm=115200/8n1/dtr=1`
+* Linux: `./sigrok-cli-NIGHTLY-x86_64.AppImage --driver=ols:conn=/dev/tty<xx>`
+* macOS: `./sigrok-cli --driver=ols:conn=/dev/tty<xx>`
 
 **Screenshots**
 
@@ -33,12 +33,11 @@ Select Device | Capture and Decode | Command Line
 
 **Known Issues**
 
-JTAGulator has been successfully tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds on Windows 10, macOS Catalina (10.15), and Ubuntu 18.04 LTS. There are variations in behavior of the PulseView and sigrok-cli clients depending which operating system you use. 
+JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (September 29, 2020) on Windows 10, macOS Catalina 10.15, and Ubuntu 18.04 LTS. 
 
 OS        | Tool          | Issue                                                                                                           | Solution   
 ---       | ---           | ---                                                                                                             | ---
-All       | PulseView     | When selecting the JTAGulator within the "Connect to Device" window, the OLS driver will reset the JTAGulator.  | Before starting an acquisition, wait for the JTAGulator's LED to turn RED. 
-All       | PulseView     | Upon launching, PulseView will automatically scan for any supported devices. Occasionally, this can cause PulseView to incorrectly choose the generic FTDI FT232R USB UART driver. | Disconnect the JTAGulator, restart PulseView, and reconnect the JTAGulator after the automatic scanning is completed. Or, if your OS supports command-line arguments, launch PulseView with the `-D` option to disable automatic scanning.
+All       | PulseView     | Upon launching, PulseView will automatically scan for any supported devices. Occasionally, this can cause PulseView to incorrectly choose the generic FTDI FT232R USB UART driver. | Disconnect and reconnect the JTAGulator, then `Connect to Device` as normal. Or, if your OS supports command-line arguments, launch PulseView with the `-D` option to disable automatic scanning.
 All       | PulseView     | If a channel group is re-enabled after being disabled, PulseView will not update the re-enabled channels in subsequent captures ([Bug 1614](https://sigrok.org/bugzilla/show_bug.cgi?id=1614)). | Restart PulseView.
 All       | sigrok-cli    | The OLS driver does not have support for aborting an acquisition while waiting for a trigger event. If sigrok-cli is stopped, the JTAGulator will remain in its acquisition state. | The next time sigrok-cli is run, the JTAGulator will automatically enter the correct state.
 

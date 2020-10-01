@@ -33,7 +33,7 @@ Select Device | Capture and Decode | Command Line
 
 **Known Issues**
 
-JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (as of September 29, 2020) on Ubuntu 18.04 LTS, macOS Catalina 10.15, and Windows 10. Due to variations in behavior based on operating system, we strongly recommend using Linux. Issues related to macOS or Windows will not be supported.
+JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (as of September 29, 2020) on Ubuntu 18.04 LTS, macOS Catalina 10.15, and Windows 10. Due to variations in behavior based on operating system, we strongly recommend using a Linux distribution. Issues related to macOS or Windows will not be supported.
 
 OS        | Tool          | Issue                                                                                                           | Solution   
 ---       | ---           | ---                                                                                                             | ---

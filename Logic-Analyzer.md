@@ -29,7 +29,7 @@ Replace `<xx>` with your JTAGulator's serial port. See sigrok-cli's [man page](h
 
 Select Device | Capture and Decode | Command Line
 ---       | ---           | --- 
-<img width="600" alt="PulseView on macOS 10.15 Select Device" src="https://user-images.githubusercontent.com/4250259/94348206-4948dd00-ffef-11ea-8179-9b99143593c9.png"> | <img width="780" alt="PulseView on Ubuntu 18.04 Async Serial Decode" src="https://user-images.githubusercontent.com/4250259/94348216-5239ae80-ffef-11ea-825f-c4028f5d58cf.png"> | <img width="820" alt="sigrok-cli on Windows 10 Scan and Capture" src="https://user-images.githubusercontent.com/4250259/94348220-5960bc80-ffef-11ea-90c3-4353102117b1.png">
+<a href="https://user-images.githubusercontent.com/4250259/94348206-4948dd00-ffef-11ea-8179-9b99143593c9.png"><img width="600" alt="PulseView on macOS 10.15 Select Device" src="https://user-images.githubusercontent.com/4250259/94348206-4948dd00-ffef-11ea-8179-9b99143593c9.png"></a> | <a href="https://user-images.githubusercontent.com/4250259/94348216-5239ae80-ffef-11ea-825f-c4028f5d58cf.png"><img width="780" alt="PulseView on Ubuntu 18.04 Async Serial Decode" src="https://user-images.githubusercontent.com/4250259/94348216-5239ae80-ffef-11ea-825f-c4028f5d58cf.png"></a> | <a href="https://user-images.githubusercontent.com/4250259/94348220-5960bc80-ffef-11ea-90c3-4353102117b1.png"><img width="820" alt="sigrok-cli on Windows 10 Scan and Capture" src="https://user-images.githubusercontent.com/4250259/94348220-5960bc80-ffef-11ea-90c3-4353102117b1.png"></a>
 
 **Known Issues**
 

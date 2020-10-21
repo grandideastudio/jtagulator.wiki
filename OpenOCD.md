@@ -44,4 +44,4 @@ If you experience problems, please visit the official OpenOCD project [bug list]
 
 Ubuntu 18.04 | Windows 10
 ---          | ---
-<img width="400" alt="OpenOCD + LoFive-R1 on Ubuntu 18.04" src="https://user-images.githubusercontent.com/4250259/96201522-a4e0f900-0f11-11eb-8317-8c282b04f655.png"> | <img width="400" alt="OpenOCD + LoFive-R1 on Windows 10" src="https://user-images.githubusercontent.com/4250259/96489173-f16b5380-11f3-11eb-9283-cfdc5254f794.png">
+<a href="https://user-images.githubusercontent.com/4250259/96201522-a4e0f900-0f11-11eb-8317-8c282b04f655.png"><img width="400" alt="OpenOCD + LoFive-R1 on Ubuntu 18.04" src="https://user-images.githubusercontent.com/4250259/96201522-a4e0f900-0f11-11eb-8317-8c282b04f655.png"></a> | <a href="https://user-images.githubusercontent.com/4250259/96489173-f16b5380-11f3-11eb-9283-cfdc5254f794.png"><img width="400" alt="OpenOCD + LoFive-R1 on Windows 10" src="https://user-images.githubusercontent.com/4250259/96489173-f16b5380-11f3-11eb-9283-cfdc5254f794.png"></a>

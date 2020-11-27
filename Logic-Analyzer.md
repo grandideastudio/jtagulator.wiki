@@ -2,9 +2,11 @@ The JTAGulator can now become a logic analyzer for use with [sigrok](https://sig
 
 **Usage**
 
-The feature is accessible within the GPIO menu using the `L` command. The JTAGulator will emulate an OLS (Open Logic Sniffer) [SUMP-compatible](http://dangerousprototypes.com/docs/The_Logic_Sniffer%27s_extended_SUMP_protocol) device @ 115.2kbps. It provides a 1024 x 24-channel sample buffer, 1.2MHz maximum sampling rate, and logic level triggering. The JTAGulator's LED will turn RED when it is in the logic analyzer mode and ready to accept OLS/SUMP commands.
+The feature is accessible within the GPIO menu using the `L` command. The JTAGulator will emulate an OLS (Open Logic Sniffer) [SUMP-compatible](http://dangerousprototypes.com/docs/The_Logic_Sniffer%27s_extended_SUMP_protocol) device @ 115.2kbps. It provides a 1024 x 24-channel sample buffer, 1.2MHz maximum sampling rate, and logic level triggering. 
 
-Once the logic analyzer mode has been entered, you can close the terminal program and open your preferred sigrok client. The logic analyzer mode will persist across power cycles/disconnection of the JTAGulator and will remember your target voltage setting (VADJ). If you are using the logic analyzer with different targets, be aware that you may need to exit logic analyzer mode and adjust VADJ to match your current target's I/O voltage, which will allow for proper detection of logic levels and prevent damage to your target. When a trigger is armed and during an acquisition/capture, the JTAGulator's LED will turn YELLOW. 
+The JTAGulator's LED will turn RED when it is in the logic analyzer mode and ready to accept OLS/SUMP commands. This mode will persist across resets, power cycles, and firmware updates of the JTAGulator. It can only be exited manually by the user.
+
+Once the logic analyzer mode has been entered, you can close the terminal program and open your preferred sigrok client. The logic analyzer mode will remember your target voltage setting (VADJ). If you are using the logic analyzer with different targets, be aware that you may need to exit logic analyzer mode and adjust VADJ to match your current target's I/O voltage, which will allow for proper detection of logic levels and prevent damage to your target. When a trigger is armed and during an acquisition/capture, the JTAGulator's LED will turn YELLOW. 
 
 To exit logic analyzer mode and return to normal JTAGulator functionality, open your terminal program and press `Ctrl-X`. You will be presented with the command prompt (`>`) and the JTAGulator's LED will turn GREEN.
 

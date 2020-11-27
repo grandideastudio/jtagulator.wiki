@@ -2,9 +2,11 @@ The JTAGulator can now interface directly with [OpenOCD](http://openocd.org/), a
 
 **Usage**
 
-The feature is accessible within the JTAG menu using the `O` command. The JTAGulator emulates the binary protocol used by the [Bus Pirate](http://dangerousprototypes.com/docs/Bus_Pirate#JTAG). You will need to provide a correct JTAG pinout for the target (TDI, TDO, TMS, TCK). This can be determined with the JTAG Scan (`J`) if it is not already known. Targets that use SWD are not supported. The JTAGulator's LED will turn RED when it is in the OpenOCD mode and ready to accept communication from OpenOCD.
+The feature is accessible within the JTAG menu using the `O` command. The JTAGulator emulates the OpenOCD binary protocol used by the [Bus Pirate](http://dangerousprototypes.com/docs/Bus_Pirate#JTAG). You will need to provide a correct JTAG pinout for the target (TDI, TDO, TMS, TCK). This can be determined with the JTAG Scan (`J`) if it is not already known. Targets that use SWD are not supported. 
 
-Once the OpenOCD mode has been entered, you can close the terminal program and invoke OpenOCD from the command line as [recommended below](#cl). The OpenOCD mode will persist across power cycles/disconnection of the JTAGulator and will remember your target voltage setting (VADJ) and JTAG pinout. If you are using OpenOCD with different targets, be aware that you may need to exit OpenOCD mode and adjust VADJ to match your current target's I/O voltage.
+The JTAGulator's LED will turn RED when it is in the OpenOCD mode and ready to accept communication from OpenOCD. This mode will persist across resets, power cycles, and firmware updates of the JTAGulator. It can only be exited manually by the user.
+
+Once the OpenOCD mode has been entered, you can close the terminal program and invoke OpenOCD from the command line as [recommended below](#cl). The OpenOCD mode will remember your target voltage setting (VADJ) and JTAG pinout. If you are using OpenOCD with different targets, be aware that you may need to exit OpenOCD mode and adjust VADJ to match your current target's I/O voltage.
 
 Due to the nature of the Bus Pirate protocol, data transfer speeds are quite slow (in the hundreds of bytes/second range depending on the target). This may result in OpenOCD appearing non-responsive as data is transferred between the software, JTAGulator, and target. The JTAGulator's LED will toggle between RED and YELLOW during data transfer to provide a visual indication of activity.
 

@@ -1,5 +1,7 @@
 *This page is a work-in-progress!*
 
+- - - - - -
+
 1. **Where can I find the most up-to-date design documentation?**
 
     Complete engineering documentation, including schematic, bill-of-materials, PCB files, assembly drawing, functional test procedure, demonstration code, and videos, is available from [jtagulator.com](http://www.jtagulator.com).
@@ -16,16 +18,25 @@
 
     * Not all pins required for the desired interface are connected to the JTAGulator
     * Interface is not being properly enabled (e.g., other pins are required to put the target in the correct state, security feature preventing access to the interface, or the interface is disabled in firmware)
+    * Interface is only temporarily enabled (e.g., available for a brief period of time during the target's boot sequence before you're able to perform a scan)
     * Signaling mismatch (e.g., incorrect voltage levels/VADJ setting, pull-up or pull-down resistors on target are too strong; less than 4.7kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize)
     * Interface is physically disconnected (e.g., traces have been cut or resistors removed between the target connector/test points and the rest of the system)
     * No supported interface exists (e.g., the target chip does not have JTAG, SWD, or UART)
     * Abnormal target behavior due to "fuzzing" unknown pins (e.g., the target may enter an unknown/unexpected state due to the manipulation of the target's pins via the JTAGulator). 
 
     Double check your connections between the JTAGulator and target device. Ensure that there is a GND connection between the devices and that VADJ is not connected to the target. Additionally, be sure to read through the [closed issues](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository in case someone has already encountered and solved a similar problem.
+    
+    If there's a signaling mismatch caused by a target's strong pull-up or pull-down resistors, you can try to increase the JTAGulator's target I/O voltage (VADJ) and/or reduce the target's power supply voltage (if you're connecting directly to the chip and not through a voltage regulator). This should help to overcome the reduction in voltage, which in turn may allow the JTAGulator and/or target to properly receive the intended logic level voltages.
 
 1. **Why do I get different responses for IDCODE Scan or BYPASS Scan on repeated tries?**
 
     The response you're seeing is when the JTAGulator thinks it found a result (e.g, the data it sees matches the requirements of that particular scan). Since the JTAGulator enumerates though all possible pin permutations for a given set of channels and may be setting the state of pins whose function on the target are unknown, the system could respond in a way that fools the JTAGulator into thinking it's found a possible pinout. The JTAGulator is an assistive tool and will sometimes require human intervention to determine proper results from a number of false positives.
+
+1. **BYPASS Scan successfully detects an interface, but JTAG Scan and IDCODE Scan don't return anything.**
+
+    It's possible that the target device doesn't contain an IDCODE, contains a non-compliant IDCODE, or doesn't load its IDCODE into the data register on TAP reset. Both the JTAG Scan (which combines the IDCODE Scan and BYPASS Scan into a single command) and IDCODE Scan assumes that a valid IDCODE is in the data register, which is often the case, but not always.
+
+    It's also possible that the target has a security mechanism in place to prevent full access to its JTAG interface. In order for the target to remain compliant with the JTAG specification, it should still support the BYPASS command (which the JTAGulator uses during a BYPASS Scan) even if the remainder of its functionality is protected. 
 
 1. **When the JTAGulator powers up, the LED turns YELLOW and there's nothing displayed in the terminal program.**
 

@@ -2,4 +2,5 @@
 1. [Quick Start](https://github.com/grandideastudio/jtagulator/wiki/Quick-Start)
 1. [OpenOCD](https://github.com/grandideastudio/jtagulator/wiki/OpenOCD)
 1. [Logic Analyzer](https://github.com/grandideastudio/jtagulator/wiki/Logic-Analyzer)
+1. [Hardware Modifications](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications)
 1. [Frequently Asked Questions (FAQ)](https://github.com/grandideastudio/jtagulator/wiki/Frequently-Asked-Questions)

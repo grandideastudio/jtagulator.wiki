@@ -26,7 +26,7 @@
 
     Double check your connections between the JTAGulator and target device. Ensure that there is a GND connection between the devices and that VADJ is not connected to the target. Additionally, be sure to read through the [closed issues](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository in case someone has already encountered and solved a similar problem.
     
-    If there's a signaling mismatch caused by a target's strong pull-up or pull-down resistors, you can try to increase the JTAGulator's target I/O voltage (VADJ) and/or reduce the target's power supply voltage (if you're connecting directly to the chip and not through a voltage regulator). This should help to overcome the reduction in voltage, which in turn may allow the JTAGulator and/or target to properly receive the intended logic level voltages.
+    If there's a signaling mismatch caused by a target's strong pull-up or pull-down resistors, you can try to increase the JTAGulator's target I/O voltage (VADJ) and/or reduce the target's power supply voltage (if you're connecting directly to the chip and not through a voltage regulator). This should help to overcome the reduction in voltage, which in turn may allow the JTAGulator and/or target to properly receive the intended logic level voltages. You can also choose to [modify the JTAGulator hardware](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications).
 
 1. **Why do I get different responses for IDCODE Scan or BYPASS Scan on repeated tries?**
 

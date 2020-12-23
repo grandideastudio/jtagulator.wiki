@@ -14,15 +14,30 @@
 
 1. **My JTAGulator isn't detecting anything.**
 
-    JTAGulator strives to support as many target devices as possible, but there are a number of reasons the tool may not work:
+    JTAGulator strives to support as many target devices as possible, but there are a number of reasons the tool may not identify or communicate with your particular hardware:
 
     * Not all pins required for the desired interface are connected to the JTAGulator
-    * Interface is not being properly enabled (e.g., other pins are required to put the target in the correct state, security feature preventing access to the interface, or the interface is disabled in firmware)
-    * Interface is only temporarily enabled (e.g., available for a brief period of time during the target's boot sequence before you're able to perform a scan)
-    * Signaling mismatch (e.g., incorrect voltage levels/VADJ setting, pull-up or pull-down resistors on target are too strong; less than 4.7kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize)
-    * Interface is physically disconnected (e.g., traces have been cut or resistors removed between the target connector/test points and the rest of the system)
-    * No supported interface exists (e.g., the target chip does not have JTAG, SWD, or UART)
-    * Abnormal target behavior due to "fuzzing" unknown pins (e.g., the target may enter an unknown/unexpected state due to the manipulation of the target's pins via the JTAGulator). 
+    
+    * Interface is not being properly enabled
+      * Other pins may be required to put the target in the correct state
+      * There's a security feature preventing access to the interface
+      * The interface is disabled in firmware
+      
+    * Interface is temporarily enabled
+      * The interface might exist only for a brief period of time during the target's boot sequence before you're able to perform a scan
+      
+    * Interface is physically disconnected
+      * Traces may have been cut or resistors removed between the target connector/test points and the rest of the system
+      
+    * No supported interface exists
+      * The target chip does not use JTAG, SWD, or UART interfaces
+      
+    * Signaling mismatch
+      * Incorrect target I/O voltage (VADJ) setting; The target's signal levels may be different than its main system voltage
+      * Pull-up or pull-down resistors on target are too strong; Less than 4.7kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize
+      
+    * Abnormal target behavior due to "fuzzing" unknown pins
+      * The target may enter an unknown/unexpected state due to the manipulation of the target's pins via the JTAGulator 
 
     Double check your connections between the JTAGulator and target device. Ensure that there is a GND connection between the devices and that VADJ is not connected to the target. Additionally, be sure to read through the [closed issues](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository in case someone has already encountered and solved a similar problem.
     

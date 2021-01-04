@@ -4,9 +4,9 @@
 
 1. **Where can I find the most up-to-date design documentation?**
 
-    Complete engineering documentation, including schematic, bill-of-materials, PCB files, assembly drawing, functional test procedure, demonstration code, and videos, is available from [jtagulator.com](http://www.jtagulator.com).
+    Complete engineering documentation, including schematic, bill-of-materials, PCB files, assembly drawing, functional test procedure, and demonstration code is available from [jtagulator.com](http://www.jtagulator.com).
 
-    For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the *JTAGulator: Assisted Discovery of On-Chip Debug Interfaces* [slide presentation](http://www.grandideastudio.com/wp-content/uploads/jtagulator_slides.pdf).
+    For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the JTAGulator [slide presentation](http://www.grandideastudio.com/wp-content/uploads/jtagulator_slides.pdf) and [YouTube playlist](https://www.youtube.com/playlist?list=PLsyTdiI7kVn8H848lMSKljkUwPnZfke9k).
 
     To obtain the latest official version of firmware, please visit the [GitHub repository](https://github.com/grandideastudio/jtagulator/releases). Here's [a video](https://youtube.com/watch?v=xlXwy-weG1M) demonstrating the firmware update process.
 
@@ -35,13 +35,14 @@
     * Signaling mismatch
       * Incorrect target I/O voltage (VADJ) setting; The target's signal levels may be different than its main system voltage
       * Pull-up or pull-down resistors on target are too strong; Less than 4.7kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize
+      * Target uses an SWD interface, which is prone to [compatibility issues](https://github.com/grandideastudio/jtagulator/pull/30) with the JTAGulator
       
     * Abnormal target behavior due to "fuzzing" unknown pins
       * The target may enter an unknown/unexpected state due to the manipulation of the target's pins via the JTAGulator 
 
     Double check your connections between the JTAGulator and target device. Ensure that there is a GND connection between the devices and that VADJ is not connected to the target. Additionally, be sure to read through the [closed issues](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository in case someone has already encountered and solved a similar problem.
     
-    If there's a signaling mismatch caused by a target's strong pull-up or pull-down resistors, you can try to increase the JTAGulator's target I/O voltage (VADJ) and/or reduce the target's power supply voltage (if you're connecting directly to the chip and not through a voltage regulator). This should help to overcome the reduction in voltage, which in turn may allow the JTAGulator and/or target to properly receive the intended logic level voltages. You can also choose to [modify the JTAGulator hardware](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications).
+    If there's a signaling mismatch between the target and JTAGulator, which can be verified with an oscilloscope, you can try to increase the JTAGulator's target I/O voltage (VADJ) and/or reduce the target's power supply voltage (if you're connecting directly to the chip and not through a voltage regulator). This should help to overcome the reduction in voltage, which in turn may allow the JTAGulator and/or target to properly receive the intended logic level voltages. You can also choose to [modify the JTAGulator hardware](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications) to increase target compatibility.
 
 1. **Why do I get different responses for IDCODE Scan or BYPASS Scan on repeated tries?**
 

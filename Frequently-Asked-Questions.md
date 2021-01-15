@@ -50,7 +50,7 @@
 
 1. **BYPASS Scan successfully detects an interface, but JTAG Scan and IDCODE Scan don't return anything.**
 
-    It's possible that the target device doesn't contain an IDCODE, contains a non-compliant IDCODE, or doesn't load its IDCODE into the data register on TAP reset. Both the JTAG Scan (which combines the IDCODE Scan and BYPASS Scan into a single command) and IDCODE Scan assumes that a valid IDCODE is in the data register, which is often the case, but not always.
+    It's possible that the target device doesn't contain an IDCODE, contains a non-compliant IDCODE, doesn't load its IDCODE into the data register on TAP reset, or the JTAGulator can't properly read the IDCODE. Both the JTAG Scan (which combines the IDCODE Scan and BYPASS Scan into a single command) and IDCODE Scan assumes that a valid IDCODE is in the data register, which is often the case, but not always.
 
     It's also possible that the target has a security mechanism in place to prevent full access to its JTAG interface. In order for the target to remain compliant with the JTAG specification, it should still support the BYPASS command (which the JTAGulator uses during a BYPASS Scan) even if the remainder of its functionality is protected. 
 

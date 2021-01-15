@@ -35,12 +35,11 @@ Select Device | Capture and Decode | Command Line
 
 **Known Issues**
 
-JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (as of September 29, 2020) on Ubuntu 18.04 LTS, macOS Catalina 10.15, and Windows 10. Due to variations in behavior based on operating system, we strongly recommend using a Linux distribution. Issues related to macOS or Windows will not be supported.
+JTAGulator has been tested with PulseView 0.5.0 and sigrok-cli 0.8.0 nightly builds (as of January 14, 2021) on Ubuntu 18.04 LTS, macOS Catalina 10.15, and Windows 10. Due to variations in behavior based on operating system, we strongly recommend using a Linux distribution. Issues related to macOS or Windows will not be supported.
 
 OS        | Tool          | Issue                                                                                                           | Solution   
 ---       | ---           | ---                                                                                                             | ---
 All       | PulseView     | Upon launching, PulseView will automatically scan for any supported devices. Occasionally, this can cause PulseView to incorrectly choose the generic FTDI FT232R USB UART driver. | Disconnect and reconnect the JTAGulator, then "Connect to Device" as normal. Or, if your OS supports command-line arguments, launch PulseView with the `-D` option to disable automatic scanning.
-All       | PulseView     | If a channel group is re-enabled after being disabled, PulseView will not update the re-enabled channels in subsequent acquisitions ([Bug 1614](https://sigrok.org/bugzilla/show_bug.cgi?id=1614)). | Restart PulseView.
 All       | sigrok-cli    | The OLS driver does not have support for aborting an acquisition while waiting for a trigger event. If sigrok-cli is stopped, the JTAGulator will remain in its acquisition state. | The next time sigrok-cli is run, the JTAGulator will automatically enter the correct state.
 macOS     | PulseView     | When selecting the JTAGulator within the "Connect to Device" window, the JTAGulator will reset.  | Before starting an acquisition, wait for the JTAGulator's LED to turn RED. 
 macOS     | sigrok-cli    | When trying to run an acquisition, the JTAGulator will reset and miss the commands needed to start the acquisition. sigrok-cli will wait indefinitely for data that will never come. | Not available.
@@ -48,6 +47,6 @@ Windows   | PulseView     | JTAGulator is not properly detected. | Run sigrok-cl
 Windows   | PulseView     | Acquisition is inconsistent. Sometimes the correct results are displayed, sometimes no results are displayed (possibly related to [Bug 638](https://sigrok.org/bugzilla/show_bug.cgi?id=638) and/or [Bug 1597](https://sigrok.org/bugzilla/show_bug.cgi?id=1597)). | Not available.
 Windows   | sigrok-cli    | Only certain sample rate and time combinations return reliable acquisition results. Otherwise, incomplete or no results returned. | Not available.
 
-JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the front end circuitry (input protection, level translators) affecting the target's signals and preventing them from being properly acquired. See related discussion in [Issue #3](https://github.com/grandideastudio/jtagulator/issues/3) and [Pull Request #30](https://github.com/grandideastudio/jtagulator/pull/30).
+JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the front end circuitry (input protection, level translators) affecting the target's signals and preventing them from being properly acquired. See related discussion in [Issue #3](https://github.com/grandideastudio/jtagulator/issues/3).
 
 If you experience problems not listed here, please visit the official sigrok project [bug list](https://sigrok.org/bugzilla/) before [opening an issue](https://github.com/grandideastudio/jtagulator/issues).

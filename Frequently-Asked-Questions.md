@@ -66,7 +66,7 @@
 
 1. **I built my own JTAGulator and...**
 
-    While the JTAGulator is [open source](https://creativecommons.org/licenses/by/3.0/us/) and intended for easy assembly, modification, and sharing, we unfortunately are unable to provide support for any JTAGulator unit not purchased from [Parallax](https://www.parallax.com) or their [authorized distributors](https://parallax.com/company/distributors). Given the inconsistencies of build skill, component sourcing, and PCB fabrication quality, there are simply too many aspects that are out of our control. If you suspect a hardware issue, you can follow our [functional test procedure](http://www.grandideastudio.com/wp-content/uploads/jtagulator_testproc.pdf) and [associated video](https://www.youtube.com/watch?v=rFy3ZFVTLcQ) to help identify the root cause.
+    While the JTAGulator is [open source](https://creativecommons.org/licenses/by/3.0/us/) and intended for easy assembly, modification, and sharing, we unfortunately are unable to provide support for any JTAGulator unit not purchased from [Parallax](https://www.parallax.com) or their [authorized distributors](https://parallax.com/company/distributors). Given the inconsistencies of build skill, component sourcing, and PCB fabrication quality, there are simply too many aspects that are out of our control. If you suspect a hardware issue, you can follow our [functional test procedure](http://www.grandideastudio.com/wp-content/uploads/jtagulator_testproc.pdf) and associated [video](https://www.youtube.com/watch?v=rFy3ZFVTLcQ) to help identify the root cause.
 
 1. **It still doesn't work!**
 

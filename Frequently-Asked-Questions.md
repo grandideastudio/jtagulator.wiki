@@ -70,7 +70,7 @@
 
 1. **It still doesn't work!**
 
-    If you're unable to solve your problem after studying the available resources, you may contact [Parallax technical support](email:support@parallax.com) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository. 
+    If you're unable to solve your problem after studying the available resources, you may contact [Parallax technical support](https://www.parallax.com/support/) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository. 
     
     *Please provide as much information as possible about your environment*, such as:
     

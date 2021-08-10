@@ -70,4 +70,14 @@
 
 1. **It still doesn't work!**
 
-    If you're unable to solve your problem after studying the available resources, you may contact [Parallax technical support](email:support@parallax.com) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository. Please provide as much information as possible about your environment, including a description of your target hardware, high-resolution photos showing connections/wiring, and screenshots or log files showing JTAGulator output.
+    If you're unable to solve your problem after studying the available resources, you may contact [Parallax technical support](email:support@parallax.com) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository. 
+    
+    *Please provide as much information as possible about your environment*, such as:
+    
+    * JTAGulator firmware version
+    * Description of your target hardware
+    * High-resolution photos showing connections/wiring
+    * Screenshots or log files showing JTAGulator output
+    * Operating system details
+    * Version numbers of any accompanying software
+    * What steps you have already taken to troubleshoot/debug the issue

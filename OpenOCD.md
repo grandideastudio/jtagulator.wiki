@@ -38,7 +38,7 @@ The precompiled OpenOCD package for Linux (obtained with `sudo apt-get install o
 
 Replace `<port>` with your JTAGulator's serial port and `<target>` with your desired target/CPU file. See OpenOCD's [man page](https://linux.die.net/man/1/openocd) and [User's Guide](http://openocd.org/doc/html/index.html) for additional command-line arguments and usage examples. Before starting OpenOCD, wait for the JTAGulator's LED to turn RED.
 
-`openocd -f interface/buspirate.cfg -c "transport select jtag; buspirate_port <port>" -f <target>`
+`openocd -f interface/buspirate.cfg -c "transport select jtag; buspirate port <port>" -f <target>`
 
 If you experience problems, please visit the official OpenOCD project [bug list](https://sourceforge.net/p/openocd/tickets/) before [opening an issue](https://github.com/grandideastudio/jtagulator/issues).
 

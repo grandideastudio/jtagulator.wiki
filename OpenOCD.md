@@ -14,9 +14,9 @@ To exit OpenOCD mode and return to normal JTAGulator functionality, open your te
 
 **Installation**
 
-JTAGulator has been tested with OpenOCD 0.10.0+dev (as of October 15, 2020) on Ubuntu 18.04 LTS, macOS Mojave 10.14, and Windows 10. We strongly recommend using a Linux distribution. Issues related to macOS or Windows will not be supported.
+JTAGulator has been tested with OpenOCD 0.11.0+dev (as of September 6, 2021) on Ubuntu 18.04 LTS, macOS Mojave 10.14, and Windows 10. We strongly recommend using a Linux distribution. Issues related to macOS or Windows will not be supported.
 
-OpenOCD must be compiled from [source](https://sourceforge.net/p/openocd/code/ci/master/tree/) in order to include the required Bus Pirate binary protocol support. This process will vary depending on your operating system ([Linux](http://openocd.org/doc-release/README), [macOS](http://openocd.org/doc-release/README.OSX), [Windows](http://dangerousprototypes.com/docs/Gonemad%27s_Bus_Pirate/OpenOCD_walk_through#Installing_OpenOCD_on_Cygwin_.28Vista.29)).
+OpenOCD must be compiled from [source](https://sourceforge.net/p/openocd/code/ci/master/tree/) in order to include the required Bus Pirate binary protocol support. This process will vary depending on your operating system ([Linux](http://openocd.org/doc-release/README), [macOS](http://openocd.org/doc-release/README.OSX), [Windows](https://mindchasers.com/dev/openocd-darsena-windows)).
 
 Recommended steps for Linux are as follows:
 

@@ -1,4 +1,4 @@
-The JTAGulator can now interface directly with [OpenOCD](http://openocd.org/), a cross-platform, open source software tool that provides on-chip debugging, in-system programming, and boundary-scan testing for embedded target devices. This allows the JTAGulator to manipulate target devices once the JTAG interface is discovered without the need for a separate hardware adapter.
+The JTAGulator can interface directly with [OpenOCD](http://openocd.org/), a cross-platform, open source software tool that provides on-chip debugging, in-system programming, and boundary-scan testing for embedded target devices. This allows the JTAGulator to manipulate target devices once the JTAG interface is discovered without the need for a separate hardware adapter.
 
 **Usage**
 

@@ -1,4 +1,4 @@
-The JTAGulator can now become a logic analyzer for use with [sigrok](https://sigrok.org), a cross-platform, open source signal analysis software suite. It can be used on the command line with [sigrok-cli](https://sigrok.org/wiki/Sigrok-cli) or as a GUI with [PulseView](https://sigrok.org/wiki/PulseView).
+The JTAGulator can become a logic analyzer for use with [sigrok](https://sigrok.org), a cross-platform, open source signal analysis software suite. It can be used on the command line with [sigrok-cli](https://sigrok.org/wiki/Sigrok-cli) or as a GUI with [PulseView](https://sigrok.org/wiki/PulseView).
 
 **Usage**
 

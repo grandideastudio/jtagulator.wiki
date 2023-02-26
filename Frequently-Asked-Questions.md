@@ -70,7 +70,7 @@
 
 1. **It still doesn't work!**
 
-    If you're unable to solve your problem after studying the available resources, you may contact [Parallax technical support](https://www.parallax.com/support/) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository. 
+    If you're unable to solve your problem after studying the available resources and believe you've found a *bug* in the JTAGulator, you may contact [Parallax technical support](https://www.parallax.com/support/) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) in our GitHub repository. Otherwise, if you have questions related to using the JTAGulator or problems with a particular target, consider joining [Joe Grand's Official Server](https://discord.com/invite/wud8KnF2Gm) on Discord and posting your question there.
     
     *Please provide as much information as possible about your environment*, such as:
     

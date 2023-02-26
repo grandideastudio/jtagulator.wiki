@@ -8,7 +8,7 @@
 
     For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the JTAGulator [slide presentation](http://www.grandideastudio.com/wp-content/uploads/jtagulator_slides.pdf) and [YouTube playlist](https://www.youtube.com/playlist?list=PLsyTdiI7kVn8H848lMSKljkUwPnZfke9k).
 
-    To obtain the latest official version of firmware, please visit the [GitHub repository](https://github.com/grandideastudio/jtagulator/releases). Here's [a video](https://youtube.com/watch?v=xlXwy-weG1M) demonstrating the firmware update process.
+    To obtain the latest official version of firmware, please visit the [GitHub repository](https://github.com/grandideastudio/jtagulator/tags). Here's [a video](https://youtube.com/watch?v=xlXwy-weG1M) demonstrating the firmware update process.
 
     The JTAGulator firmware is built with the [Parallax Propeller Tool version 1.3.2](https://www1.parallax.com/downloads/propeller-tool-software-windows-spin-assembly) for Windows. If you wish to compile code or contribute to the project, we recommend using this software. Alternative [development environments](https://www.parallax.com/downloads/propeller-1-software/) are untested and unsupported.
 
@@ -70,7 +70,7 @@
 
 1. **It still doesn't work!**
 
-    If you're unable to solve your problem after studying the available resources and believe you've found a *bug* in the JTAGulator, you may contact [Parallax technical support](https://www.parallax.com/support/) or open a [new issue](https://github.com/grandideastudio/jtagulator/issues) in our GitHub repository. Otherwise, if you have questions related to using the JTAGulator or problems with a particular target, consider joining [Joe Grand's Official Server](https://discord.com/invite/wud8KnF2Gm) on Discord and posting your question there.
+    If you're unable to solve your problem after studying the available resources and believe you've found a *bug* in the JTAGulator, you may open a [new issue](https://github.com/grandideastudio/jtagulator/issues) in our GitHub repository. Otherwise, if you have questions related to using the JTAGulator or problems with a particular target, consider joining [Joe Grand's Official Server](https://discord.com/invite/wud8KnF2Gm) on Discord and posting your question there.
     
     *Please provide as much information as possible about your environment*, such as:
     

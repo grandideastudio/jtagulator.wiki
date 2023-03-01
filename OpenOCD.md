@@ -40,10 +40,12 @@ Replace `<port>` with your JTAGulator's serial port and `<target>` with your des
 
 `openocd -f interface/buspirate.cfg -c "transport select jtag; buspirate port <port>" -f <target>`
 
-If you experience problems, please visit the official OpenOCD project [bug list](https://sourceforge.net/p/openocd/tickets/) before [opening an issue](https://github.com/grandideastudio/jtagulator/issues).
-
 **Screenshots**
 
 Ubuntu 18.04 | Windows 10
 ---          | ---
 <a href="https://user-images.githubusercontent.com/4250259/96201522-a4e0f900-0f11-11eb-8317-8c282b04f655.png"><img width="400" alt="OpenOCD + LoFive-R1 on Ubuntu 18.04" src="https://user-images.githubusercontent.com/4250259/96201522-a4e0f900-0f11-11eb-8317-8c282b04f655.png"></a> | <a href="https://user-images.githubusercontent.com/4250259/96489173-f16b5380-11f3-11eb-9283-cfdc5254f794.png"><img width="400" alt="OpenOCD + LoFive-R1 on Windows 10" src="https://user-images.githubusercontent.com/4250259/96489173-f16b5380-11f3-11eb-9283-cfdc5254f794.png"></a>
+
+JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the JTAGulator's front-end circuitry (level translators, diodes, and series resistors) affecting signal levels between the JTAGulator and target. Consider implementing the recommended [hardware modifications](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications) if needed.
+
+If you experience other problems, please visit the official OpenOCD project [bug list](https://sourceforge.net/p/openocd/tickets/) before [opening an issue](https://github.com/grandideastudio/jtagulator/issues).

@@ -47,6 +47,6 @@ Windows   | PulseView     | JTAGulator is not properly detected. | Run sigrok-cl
 Windows   | PulseView     | Acquisition is inconsistent. Sometimes the correct results are displayed, sometimes no results are displayed (possibly related to [Bug 638](https://sigrok.org/bugzilla/show_bug.cgi?id=638) and/or [Bug 1597](https://sigrok.org/bugzilla/show_bug.cgi?id=1597)). | Not available.
 Windows   | sigrok-cli    | Only certain sample rate and time combinations return reliable acquisition results. Otherwise, incomplete or no results returned. | Not available.
 
-JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the front end circuitry (input protection, level translators) affecting the target's signals and preventing them from being properly acquired. See related discussion in [Issue #3](https://github.com/grandideastudio/jtagulator/issues/3).
+JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the JTAGulator's front-end circuitry (level translators, diodes, and series resistors) affecting signal levels between the JTAGulator and target. Consider implementing the recommended [hardware modifications](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications) if needed.
 
 If you experience problems not listed here, please visit the official sigrok project [bug list](https://sigrok.org/bugzilla/) before [opening an issue](https://github.com/grandideastudio/jtagulator/issues).

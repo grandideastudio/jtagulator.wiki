@@ -1,7 +1,3 @@
-*This page is a work-in-progress!*
-
-- - - - - -
-
 1. **Where can I find the most up-to-date design documentation?**
 
     Complete engineering documentation, including schematic, bill-of-materials, PCB files, assembly drawing, functional test procedure, and demonstration code is available from [jtagulator.com](http://www.jtagulator.com).
@@ -31,18 +27,18 @@
       
     * No supported interface exists
       * The target chip does not use JTAG, SWD, or UART interfaces
-      
+
+    * Abnormal target behavior due to "fuzzing" unknown pins
+      * The target may enter an unknown/unexpected state due to the manipulation of the target's pins via the JTAGulator 
+            
     * Signaling mismatch
       * Incorrect target I/O voltage (VADJ) setting; The target's signal levels may be different than its main system voltage
       * Pull-up or pull-down resistors on target are too strong; Less than 4.7kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize
       * Target uses an SWD interface, which is prone to [compatibility issues](https://github.com/grandideastudio/jtagulator/pull/30) with the JTAGulator
-      
-    * Abnormal target behavior due to "fuzzing" unknown pins
-      * The target may enter an unknown/unexpected state due to the manipulation of the target's pins via the JTAGulator 
 
     Double check your connections between the JTAGulator and target device. Ensure that there is a GND connection between the devices and that VADJ is not connected to the target. Additionally, be sure to read through the [closed issues](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository in case someone has already encountered and solved a similar problem.
     
-    If there's a signaling mismatch between the target and JTAGulator, which can be verified with an oscilloscope, you can try to increase the JTAGulator's target I/O voltage (VADJ) and/or reduce the target's power supply voltage (if you're connecting directly to the chip and not through a voltage regulator). This should help to overcome the reduction in voltage, which in turn may allow the JTAGulator and/or target to properly receive the intended logic level voltages. You can also choose to [modify the JTAGulator hardware](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications) to increase target compatibility.
+    JTAGulator HW Rev. B and earlier may have compatibility issues with certain target devices. This is caused by the JTAGulator's front-end circuitry (level translators, diodes, and series resistors) affecting signal levels between the JTAGulator and target. Consider implementing the recommended [hardware modifications](https://github.com/grandideastudio/jtagulator/wiki/Hardware-Modifications) if needed.
 
 1. **Why do I get different responses for IDCODE Scan or BYPASS Scan on repeated tries?**
 
@@ -63,6 +59,14 @@
     This indicates that the JTAGulator is in a secondary operating mode (e.g., [logic analyzer](https://github.com/grandideastudio/jtagulator/wiki/Logic-Analyzer) or [OpenOCD](https://github.com/grandideastudio/jtagulator/wiki/OpenOCD)) and is waiting for commands from the respective external software tool. These modes persist through JTAGulator resets, power cycles, and firmware updates. This behavior is required in order for the JTAGulator to remain in the desired mode while changing software applications and using the external software tools, some of which may reset the JTAGulator before, during, or after use. 
 
     To exit and return to normal JTAGulator functionality, open your terminal program and press `Ctrl-X`. You will be presented with the command prompt (`>`) and the JTAGulator's LED will turn GREEN.
+
+1. **After I start any scan, the JTAGulator immediately aborts.**
+
+    The JTAGulator expects any command or input to be followed by a single `CR` or `LF` (sent by the terminal program when the Enter key is pressed). If the JTAGulator immediately aborts after starting a scan, this indicates that your terminal program is sending *both* bytes when the Enter key is pressed, which will cause the JTAGulator to interpret it as two separate key presses. Change your terminal settings to ensure only a single `CR` or `LF` is sent and try again.
+
+1. **During the JTAG Pin Mapper (EXTEST Scan), why do I sometimes see two different register bits detected on the same channel?**
+
+    This may occur when the JTAGulator has found an I/O control line (output enable) for a particular I/O pin. Depending on the target chip's internal I/O construction, setting the output enable high or low may cause its respective I/O pin to become enabled and be set high or low. In this case, you will need to do further experimentation on those pins to determine which register bit corresponds to the physical I/O pin and which register bit corresponds to the output enable. Typically, the control line is adjacent to the I/O pin in the Boundary Scan Register.
 
 1. **I built my own JTAGulator and...**
 

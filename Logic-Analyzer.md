@@ -2,7 +2,7 @@ The JTAGulator can become a logic analyzer for use with [sigrok](https://sigrok.
 
 **Usage**
 
-The feature is accessible within the GPIO menu using the `L` command. The JTAGulator will emulate an OLS (Open Logic Sniffer) [SUMP-compatible](http://dangerousprototypes.com/docs/The_Logic_Sniffer%27s_extended_SUMP_protocol) device @ 115.2kbps. It provides a 1024 x 24-channel sample buffer, 1.2MHz maximum sampling rate, and logic level triggering. 
+The feature is accessible within the GPIO menu using the `L` command. The JTAGulator will emulate an OLS (Open Logic Sniffer) [SUMP-compatible](http://dangerousprototypes.com/docs/The_Logic_Sniffer%27s_extended_SUMP_protocol) device @ 115200 bps. It provides a 1024 x 24-channel sample buffer, 1.2 MHz maximum sampling rate, and logic level triggering. 
 
 The JTAGulator's LED will turn RED when it is in the logic analyzer mode and ready to accept OLS/SUMP commands. This mode will persist across resets, power cycles, and firmware updates of the JTAGulator. It can only be exited manually by the user.
 

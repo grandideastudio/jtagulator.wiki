@@ -33,7 +33,7 @@
             
     * Signaling mismatch
       * Incorrect target I/O voltage (VADJ) setting; The target's signal levels may be different than its main system voltage
-      * Pull-up or pull-down resistors on target are too strong; Less than 4.7kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize
+      * Pull-up or pull-down resistors on target are too strong; Less than 4.7 kΩ may result in a signal voltage lower than what the JTAGulator's input pins can recognize
       * Target uses an SWD interface, which is prone to [compatibility issues](https://github.com/grandideastudio/jtagulator/pull/30) with the JTAGulator
 
     Double check your connections between the JTAGulator and target device. Ensure that there is a GND connection between the devices and that VADJ is not connected to the target. Additionally, be sure to read through the [closed issues](https://github.com/grandideastudio/jtagulator/issues) at our GitHub repository in case someone has already encountered and solved a similar problem.

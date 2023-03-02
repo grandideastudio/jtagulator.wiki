@@ -7,7 +7,7 @@ Designed by [Grand Idea Studio](http://grandideastudio.com), the [JTAGulator](ht
 * Detection of JTAG/IEEE 1149.1, ARM SWD, and UART/asynchronous serial
 * Direct connection to [sigrok](https://github.com/grandideastudio/jtagulator/wiki/Logic-Analyzer) and [OpenOCD](https://github.com/grandideastudio/jtagulator/wiki/OpenOCD)
 * 24 channels with input protection circuitry
-* Adjustable target I/O voltage for level translation: 1.4V to 3.3V
+* Adjustable target I/O voltage for level translation: 1.4 to 3.3 V
 * USB interface (FTDI FT232) for menu-based control from host computer (Windows, macOS, Linux)
 
 <p align="center"><a href="https://user-images.githubusercontent.com/4250259/94349511-c4af8c00-fff9-11ea-8c22-36874b60c48f.jpg"><img width="900" alt="JTAGulator w/ annotation" src="https://user-images.githubusercontent.com/4250259/94349511-c4af8c00-fff9-11ea-8c22-36874b60c48f.jpg"></a></p>

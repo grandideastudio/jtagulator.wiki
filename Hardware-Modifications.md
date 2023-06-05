@@ -2,6 +2,18 @@
 
 - - - - - -
 
+**tl;dr**
+
+For improved JTAGulator target compatibility and detection results at the expense of having reduced over-voltage protection:
+
+- Replace R11, R12, and R13 with 10 Ω ([Bourns 4816P-1-100LF](https://www.digikey.com/en/products/detail/bourns-inc/4816P-1-100LF/2566200)) resistor arrays
+
+For situations where direct connection to the target is desired at the expense of being limited to signal levels of 3.3 V and the potential increase of external interference:
+
+- Replace U9, U12, and U15 with 100 Ω ([Vishay VSSR1603101JUF](https://www.digikey.com/en/products/detail/vishay-thin-film/VSSR1603101JUF/1866888)) or less resistor arrays as described [below](#lt) (this modification should only be performed in conjunction with the series resistor replacement)
+
+- - - - - -
+
 The JTAGulator's front-end circuitry (level translators, diodes, and series resistors) is meant to provide over-voltage protection from input signals coming from the target system and to provide the correct signal levels for both the target and the JTAGulator in cases where they vary. While the JTAGulator is compatible with many targets, it is nearly impossible to predict the design and configuration of every one that exists. In some cases, the JTAGulator HW Rev. B and earlier cannot communicate properly with the target. This is caused by the front-end circuitry conflicting with the target and improperly affecting the signal levels and detection results. These issues are most notable on SWD- and JTAG-based targets, but can also exist on those with UART interfaces. 
   
 Discussion can be found in [Issue #3](https://github.com/grandideastudio/jtagulator/issues/3) and [Pull Request #30](https://github.com/grandideastudio/jtagulator/pull/30). Refer to the [schematic](http://www.grandideastudio.com/wp-content/uploads/jtagulator_schematic.pdf) and [assembly drawing](http://www.grandideastudio.com/wp-content/uploads/jtagulator_assembly.pdf), if needed.                     
@@ -46,15 +58,3 @@ First, physically remove pins 8 and 9 of each resistor array. Then, align the ar
 Original level translators | Level translator replaced w/ resistor array
 ---          | ---
 <a href="https://user-images.githubusercontent.com/4250259/220521958-13da3983-6f39-4eea-843b-11ff63a99b69.jpg"><img width="200" alt="Original Level Translators" src="https://user-images.githubusercontent.com/4250259/220521958-13da3983-6f39-4eea-843b-11ff63a99b69.jpg"></a> | <a href="https://user-images.githubusercontent.com/4250259/222302473-4870a87e-3fc9-493e-9625-0e6204222527.jpg"><img width="318" alt="Level Translator Replaced w/ Resistor Array" src="https://user-images.githubusercontent.com/4250259/222302473-4870a87e-3fc9-493e-9625-0e6204222527.jpg"></a> 
-
-- - - - - -
-
-**tl;dr**
-
-For improved JTAGulator target compatibility at the expense of having reduced over-voltage protection:
-
-- Replace R11, R12, and R13 with 10 Ω ([Bourns 4816P-1-100LF](https://www.digikey.com/en/products/detail/bourns-inc/4816P-1-100LF/2566200)) resistor arrays
-
-For situations where direct connection to the target is desired at the expense of being limited to signal levels of 3.3 V and the potential increase of external interference:
-
-- Replace U9, U12, and U15 with 100 Ω ([Vishay VSSR1603101JUF](https://www.digikey.com/en/products/detail/vishay-thin-film/VSSR1603101JUF/1866888)) or less resistor arrays as described [above](#lt) (this modification should only be performed in conjunction with the series resistor replacement)

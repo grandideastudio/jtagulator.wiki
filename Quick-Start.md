@@ -1,4 +1,4 @@
-The [JTAGulator](http://www.jtagulator.com) is powered from the host computer’s USB port and uses an industry-standard FTDI FT232RL device to provide the USB connectivity. The device will appear as a [Virtual COM port](ftdichip.com/Drivers/VCP.htm) and will have a COM port or device tty  automatically assigned to it. 
+The [JTAGulator](http://www.jtagulator.com) is powered from the host computer’s USB port and uses an industry-standard FTDI FT232RL device to provide the USB connectivity. The device will appear as a [Virtual COM port](https://ftdichip.com/Drivers/VCP.htm) and will have a COM port or device tty  automatically assigned to it. 
 
 All communication is 115200 bps, 8 data bits, no parity, 1 stop bit. Use a terminal program (for example, [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), [CoolTerm](https://freeware.the-meiers.org/), [minicom](https://manpages.ubuntu.com/manpages/bionic/man1/minicom.1.html)/[picocom](https://manpages.ubuntu.com/manpages/bionic/man1/picocom.1.html), or [screen](https://learn.adafruit.com/welcome-to-circuitpython/advanced-serial-console-on-mac-and-linux)) to communicate with the JTAGulator. 
 

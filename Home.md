@@ -1,6 +1,6 @@
 On-chip debug (OCD) interfaces can provide chip-level control of a target device and are a primary vector used by engineers, researchers, and hackers to extract program code or data, modify memory contents, or affect device operation on-the-fly. Depending on the complexity of the target device, manually locating available OCD interfaces can be a difficult and time consuming task, sometimes requiring physical destruction or modification of the device.
 
-Designed by [Grand Idea Studio](http://grandideastudio.com), the [JTAGulator](http://jtagulator.com) is an open source hardware hacking tool that assists in identifying OCD interfaces from test points, vias, component pads, or connectors of a target device.
+Designed by [Joe Grand](https://joegrand.com) of [Grand Idea Studio](https://grandideastudio.com), the [JTAGulator](http://jtagulator.com) is an open source hardware hacking tool that assists in identifying OCD interfaces from test points, vias, component pads, or connectors of a target device. As of July 2025, this project is maintained and supported by [EXPLIoT](https://expliot.io/jtagulator/).
 
 **Features**
 

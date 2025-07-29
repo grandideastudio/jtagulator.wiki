@@ -2,11 +2,11 @@
 
     Complete engineering documentation, including schematic, bill-of-materials, PCB files, assembly drawing, functional test procedure, and demonstration code is available from [jtagulator.com](http://www.jtagulator.com).
 
-    For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the JTAGulator [slide presentation](http://www.grandideastudio.com/wp-content/uploads/jtagulator_slides.pdf) and [YouTube playlist](https://www.youtube.com/playlist?list=PLsyTdiI7kVn8H848lMSKljkUwPnZfke9k).
+    For full operational details, subsystem functionality, background on supported interfaces, and product limitations, refer to the JTAGulator [slide presentation](https://expliot.io/wp-content/uploads/jtagulator_slides.pdf) and [YouTube playlist](https://www.youtube.com/playlist?list=PLsyTdiI7kVn8H848lMSKljkUwPnZfke9k).
 
     To obtain the latest official version of firmware, please visit the [GitHub repository](https://github.com/grandideastudio/jtagulator/tags). Here's [a video](https://youtube.com/watch?v=xlXwy-weG1M) demonstrating the firmware update process.
 
-    The JTAGulator firmware is built with the [Parallax Propeller Tool version 1.3.2](https://grandideastudio.com/media/P8X32A-Setup-Propeller-Tool-v1.3.2.zip) for Windows. If you wish to compile code or contribute to the project, we recommend using this software. Alternative [development environments](https://www.parallax.com/downloads/propeller-1-software/) are untested and unsupported.
+    The JTAGulator firmware is built with the [Parallax Propeller Tool version 1.3.2](https://expliot.io/wp-content/uploads/P8X32A-Setup-Propeller-Tool-v1.3.2.zip) for Windows. If you wish to compile code or contribute to the project, we recommend using this software. Alternative [development environments](https://www.parallax.com/downloads/propeller-1-software/) are untested and unsupported.
 
 1. **My JTAGulator isn't detecting anything.**
 
@@ -70,11 +70,11 @@
 
 1. **I built my own JTAGulator and...**
 
-    While the JTAGulator is [open source](https://creativecommons.org/licenses/by/3.0/us/) and intended for easy assembly, modification, and sharing, we unfortunately are unable to provide support for any JTAGulator unit not purchased from [Parallax](https://www.parallax.com) or their [authorized distributors](https://parallax.com/company/distributors). Given the inconsistencies of build skill, component sourcing, and PCB fabrication quality, there are simply too many aspects that are out of our control. If you suspect a hardware issue, you can follow our [functional test procedure](http://www.grandideastudio.com/wp-content/uploads/jtagulator_testproc.pdf) and associated [video](https://www.youtube.com/watch?v=rFy3ZFVTLcQ) to help identify the root cause.
+    While the JTAGulator is [open source](https://creativecommons.org/licenses/by-sa/4.0/) and intended for easy assembly, modification, and sharing, we unfortunately are unable to provide support for any JTAGulator unit not purchased from [EXPLIoT](https://store.expliot.io/products/jtagulator) or their authorized distributors. Given the inconsistencies of build skill, component sourcing, and PCB fabrication quality, there are simply too many aspects that are out of our control. If you suspect a hardware issue, you can follow our [functional test procedure](https://expliot.io/wp-content/uploads/jtagulator_testproc.pdf) and associated [video](https://www.youtube.com/watch?v=rFy3ZFVTLcQ) to help identify the root cause.
 
 1. **It still doesn't work!**
 
-    If you're unable to solve your problem after studying the available resources and believe you've found a *bug* in the JTAGulator, you may open a [new issue](https://github.com/grandideastudio/jtagulator/issues) in our GitHub repository. Otherwise, if you have questions related to using the JTAGulator or problems with a particular target, consider joining [Joe Grand's Official Server](https://discord.com/invite/wud8KnF2Gm) on Discord and posting your question there.
+    If you're unable to solve your problem after studying the available resources and believe you've found a *bug* in the JTAGulator, you may open a [new issue](https://github.com/grandideastudio/jtagulator/issues) in our GitHub repository.
     
     *Please provide as much information as possible about your environment*, such as:
     
